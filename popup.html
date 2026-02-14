@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>🍪 Smart Cookie Manager</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+
+<body>
+  <!-- Header -->
+  <header>
+    <h1>🍪 Smart Cookie Manager</h1>
+    <p class="subtitle" style="margin-left: 10px;">Analyze, visualize, and export your browser cookies.</p>
+  </header>
+
+  <!-- Tab Navigation -->
+  <nav class="tabs">
+    <button class="tab active" data-tab="cookies">Cookies</button>
+    <button class="tab" data-tab="visual">Visualization</button>
+    <button class="tab" data-tab="export">Export</button>
+  </nav>
+
+  <!-- ===================== COOKIES TAB ===================== -->
+  <section class="tab-content active" id="cookies">
+    <h2>Cookie Risk Report</h2>
+
+    <div id="cookie-summary" class="summary">
+      <div class="summary-card">
+        <strong>Total Cookies</strong>
+        <p id="totalCookies">0</p>
+      </div>
+      <div class="summary-card">
+        <strong>Risky Cookies</strong>
+        <p id="riskyCookies">0</p>
+      </div>
+      <div class="summary-card">
+        <strong>Session Cookies</strong>
+        <p id="sessionCookies">0</p>
+      </div>
+    </div>
+
+    <!-- Filters -->
+    <div class="filters">
+      <input type="text" id="search" placeholder="🔍 Search by name or domain">
+      <select id="filter-risk">
+       <option value="all risks">All Risks</option>
+       <option value="low">Low</option>
+       <option value="medium">Medium</option>
+       <option value="high">High</option>
+       <option value="high (essential)">High (Essential)</option>
+      </select>
+
+      <select id="filter-expiry">
+        <option value="all">All Expiry</option>
+        <option value="session">Session</option>
+        <option value="soon">Expiring Soon</option>
+        <option value="long">Long-Term</option>
+      </select>
+    </div>
+
+    <!-- Cookie List -->
+    <div id="cookie-list" class="cookie-list"></div>
+  </section>
+
+  <!-- ===================== VISUALIZATION TAB ===================== -->
+  <section class="tab-content" id="visual">
+    <h2>Analytics Dashboard</h2>
+
+    <div class="chart-grid">
+      <div class="chart-card">
+        <h4>Risk Distribution</h4>
+        <canvas id="riskChart"></canvas>
+      </div>
+
+      
+      <div class="chart-card">
+        <h4>Expiry Timeline</h4>
+        <canvas id="expiryChart"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== EXPORT TAB ===================== -->
+  <section class="tab-content" id="export">
+    <h2>Export Report</h2>
+    <p>Download detailed cookie data for offline analysis or reporting.</p>
+    <button id="export-csv">⬇️ Download CSV Report</button>
+  </section>
+
+  <!-- ===================== COOKIE DETAIL MODAL ===================== -->
+  <div id="cookie-modal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h3 id="modal-name"></h3>
+      <p><strong>Domain:</strong> <span id="modal-domain"></span></p>
+      <p><strong>Size:</strong> <span id="modal-size"></span></p>
+      <p><strong>Expiry:</strong> <span id="modal-expiry"></span></p>
+      <p><strong>Risk Score:</strong> <span id="modal-risk"></span></p>
+      <p><strong>Why Risky?</strong> <span id="modal-reason"></span></p>
+      <p><strong>Can Delete?</strong> <span id="modal-delete"></span></p>
+      <button id="delete-cookie" class="delete-btn">🗑️ Delete Cookie</button>
+    </div>
+  </div>
+
+  <!-- ===================== SCRIPTS ===================== -->
+  <!-- ✅ Load Chart.js locally (Manifest V3 safe) -->
+  <script src="libs/chart.umd.min.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
